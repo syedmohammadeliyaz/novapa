@@ -1,0 +1,210 @@
+<?xml version="1.0" encoding="utf-8"?>
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/bg"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="20dp">
+
+        <!-- 1. Master ON/OFF -->
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+            <ImageButton
+                android:id="@+id/powerBtn"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:background="@drawable/power_bg"
+                android:contentDescription="@string/toggle_onoff"
+                android:padding="14dp"
+                android:scaleType="centerInside"
+                android:src="@drawable/ic_power"
+                app:tint="@color/muted" />
+            <TextView
+                android:id="@+id/powerLabel"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="16dp"
+                android:textColor="@color/text"
+                android:textSize="16sp"
+                tools:text="Assistant is off" />
+        </LinearLayout>
+
+        <!-- 6. AI name + wake phrase -->
+        <TextView style="@style/SectionLabel" android:text="@string/assistant_identity" />
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="@string/assistant_name_hint">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/nameInput"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:inputType="textCapWords" android:textColor="@color/text" />
+        </com.google.android.material.textfield.TextInputLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginTop="8dp" android:gravity="center_vertical"
+            android:orientation="horizontal">
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/wakeRecordBtn"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                app:icon="@drawable/ic_mic" android:text="@string/record_wake" />
+            <TextView
+                android:id="@+id/wakeLabel"
+                android:layout_width="0dp" android:layout_height="wrap_content"
+                android:layout_weight="1" android:layout_marginStart="12dp"
+                android:textColor="@color/muted" android:textSize="13sp"
+                tools:text="Wake phrase: (using name)" />
+        </LinearLayout>
+
+        <!-- 7. Your name -->
+        <TextView style="@style/SectionLabel" android:text="@string/your_name" />
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center_vertical" android:orientation="horizontal">
+            <com.google.android.material.textfield.TextInputLayout
+                style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+                android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="wrap_content" android:hint="@string/your_name_hint">
+                <com.google.android.material.textfield.TextInputEditText
+                    android:id="@+id/userNameInput"
+                    android:layout_width="match_parent" android:layout_height="wrap_content"
+                    android:inputType="textCapWords" android:textColor="@color/text" />
+            </com.google.android.material.textfield.TextInputLayout>
+            <ImageButton
+                android:id="@+id/userNameRecordBtn"
+                android:layout_width="48dp" android:layout_height="48dp"
+                android:layout_marginStart="8dp"
+                android:background="?attr/selectableItemBackgroundBorderless"
+                android:contentDescription="@string/record_voice"
+                android:src="@drawable/ic_mic" app:tint="@color/accent_light" />
+        </LinearLayout>
+
+        <!-- AI providers + keys -->
+        <TextView style="@style/SectionLabel" android:text="@string/ai_providers" />
+        <TextView
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:layout_marginBottom="6dp" android:textColor="@color/muted"
+            android:textSize="12sp" android:text="@string/providers_hint" />
+
+        <CheckBox android:id="@+id/cbClaude" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="@string/claude"
+            android:textColor="@color/text" />
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="@string/claude_key">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/claudeKeyInput"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:inputType="textVisiblePassword" android:textColor="@color/text" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/claudeSaveBtn" style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="end" android:text="@string/save_key" />
+
+        <CheckBox android:id="@+id/cbOpenai" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="@string/openai"
+            android:textColor="@color/text" />
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="@string/openai_key">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/openAiKeyInput"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:inputType="textVisiblePassword" android:textColor="@color/text" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/openAiSaveBtn" style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="end" android:text="@string/save_key" />
+
+        <CheckBox android:id="@+id/cbGemini" android:layout_width="match_parent"
+            android:layout_height="wrap_content" android:text="@string/gemini"
+            android:textColor="@color/text" />
+        <com.google.android.material.textfield.TextInputLayout
+            style="@style/Widget.Material3.TextInputLayout.OutlinedBox"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:hint="@string/gemini_key">
+            <com.google.android.material.textfield.TextInputEditText
+                android:id="@+id/geminiKeyInput"
+                android:layout_width="match_parent" android:layout_height="wrap_content"
+                android:inputType="textVisiblePassword" android:textColor="@color/text" />
+        </com.google.android.material.textfield.TextInputLayout>
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/geminiSaveBtn" style="@style/Widget.Material3.Button.TextButton"
+            android:layout_width="wrap_content" android:layout_height="wrap_content"
+            android:layout_gravity="end" android:text="@string/save_key" />
+
+        <!-- 2. Voice -->
+        <TextView style="@style/SectionLabel" android:text="@string/voice" />
+        <LinearLayout
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:gravity="center_vertical" android:orientation="horizontal">
+            <Spinner
+                android:id="@+id/voiceSpinner"
+                android:layout_width="0dp" android:layout_weight="1"
+                android:layout_height="wrap_content" />
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/voicePreviewBtn"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="wrap_content" android:layout_height="wrap_content"
+                android:layout_marginStart="8dp" android:text="@string/preview" />
+        </LinearLayout>
+
+        <!-- 5. Auto-learn -->
+        <TextView style="@style/SectionLabel" android:text="@string/learning" />
+        <com.google.android.material.materialswitch.MaterialSwitch
+            android:id="@+id/learnSwitch"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:paddingVertical="8dp" android:text="@string/auto_learn"
+            android:textColor="@color/text" />
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/viewMemoryBtn"
+            style="@style/Widget.Material3.Button.OutlinedButton"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:text="@string/view_memory" />
+
+        <!-- 3. Run on boot -->
+        <TextView style="@style/SectionLabel" android:text="@string/startup" />
+        <com.google.android.material.materialswitch.MaterialSwitch
+            android:id="@+id/bootSwitch"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:paddingVertical="8dp" android:text="@string/start_on_boot"
+            android:textColor="@color/text" />
+
+        <!-- 4. Background service status -->
+        <TextView
+            android:id="@+id/backgroundStatus"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:textColor="@color/muted" android:textSize="12sp"
+            android:text="@string/background_status" />
+
+        <!-- 8. Permissions (rows built in code) -->
+        <TextView style="@style/SectionLabel" android:text="@string/permissions" />
+        <LinearLayout
+            android:id="@+id/permissionsContainer"
+            android:layout_width="match_parent" android:layout_height="wrap_content"
+            android:orientation="vertical" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/saveBtn"
+            android:layout_width="match_parent" android:layout_height="52dp"
+            android:layout_marginTop="24dp" android:text="@string/save"
+            app:cornerRadius="14dp" />
+
+    </LinearLayout>
+</ScrollView>

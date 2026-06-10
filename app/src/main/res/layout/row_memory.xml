@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal"
+    android:paddingVertical="6dp">
+    <TextView android:id="@+id/factText"
+        android:layout_width="0dp" android:layout_height="wrap_content"
+        android:layout_weight="1" android:textColor="@color/text" android:textSize="14sp"
+        xmlns:tools="http://schemas.android.com/tools" tools:text="User is a pentester" />
+    <ImageButton android:id="@+id/factDelete"
+        android:layout_width="40dp" android:layout_height="40dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/delete"
+        android:src="@android:drawable/ic_menu_delete"
+        app:tint="@color/warn" xmlns:app="http://schemas.android.com/apk/res-auto" />
+</LinearLayout>

@@ -1,0 +1,18 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="bg">#0E0E12</color>
+    <color name="surface">#1C1C22</color>
+    <color name="text">#F1EFE8</color>
+    <color name="muted">#888780</color>
+
+    <color name="accent">#534AB7</color>
+    <color name="accent_light">#CECBF6</color>
+    <color name="orb_icon">#CECBF6</color>
+
+    <color name="ok">#1D9E75</color>
+    <color name="ok_bg">#0F2A22</color>
+    <color name="warn">#D85A30</color>
+    <color name="warn_bg">#2A1710</color>
+
+    <color name="pill_text">#9FE1CB</color>
+</resources>
